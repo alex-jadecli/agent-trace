@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jade-agent-teams"
+version = "0.1.0"
+description = "6-agent TDD dev team with 4 runtime variants (Python/TS/CLI/Claude Code SDK)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.42.0",
+    "mlflow>=2.16.0",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+iterm2 = ["iterm2>=2.7"]
+all = [
+    "jade-agent-teams[iterm2]",
+]
+
+[project.scripts]
+jade-team = "jade_agent_teams.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jadecli/jade-agent-teams"
+Repository = "https://github.com/jadecli/jade-agent-teams"
